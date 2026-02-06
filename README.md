@@ -1,81 +1,120 @@
-# Monkeytype Test Completion Popup
+# 🎉 Monkeytype Rickroll Extension
 
-A Chrome extension that shows a congratulatory popup when you finish a typing test on Monkeytype.com.
+A fun Chrome extension that rickrolls you when you finish a typing test on [Monkeytype.com](https://monkeytype.com). Because who doesn't love a good surprise after improving their typing skills?
 
-## Features
+## ✨ Features
 
-- 🎉 **Automatic Detection**: Detects when you complete a typing test
-- 🎨 **Clean Design**: Matches Monkeytype's dark theme
-- ⌨️ **Keyboard Friendly**: Close with ESC key
-- 🚫 **No Spam**: Only shows once per test
-- 🎯 **Lightweight**: Pure vanilla JavaScript, no dependencies
+- **Automatic Detection**: Detects when you complete a typing test on Monkeytype
+- **Full-Screen Experience**: Launches in fullscreen mode for maximum impact
+- **10-Second Timer**: Forces you to watch for 10 seconds before you can close it
+- **Toggle Control**: Enable/disable the rickroll through the extension popup
+- **Keyboard Shortcut**: Quick toggle with `Ctrl + Shift + Z`
+- **Smooth Animations**: Polished UI with fade-in/out effects
 
-## Installation
+## 🚀 Installation
 
-### Method 1: Load as Unpacked Extension (Recommended for Development)
+### From Chrome Web Store
+*Coming soon...*
 
-1. **Download/Clone** this repository to your computer
-2. **Open Chrome** and go to `chrome://extensions/`
-3. **Enable Developer Mode** (toggle in top-right corner)
-4. **Click "Load unpacked"** and select the folder containing these files
-5. **Visit monkeytype.com** and complete a typing test!
+### Manual Installation (Developer Mode)
+1. Download or clone this repository
+2. Open Chrome and go to `chrome://extensions/`
+3. Enable "Developer mode" in the top right
+4. Click "Load unpacked" and select the extension folder
+5. The extension icon should appear in your toolbar
 
-### Method 2: Create Extension Package
+## 🎮 How to Use
 
-1. **Zip all files** in this directory
-2. **Rename** the zip file to have a `.crx` extension
-3. **Drag and drop** the `.crx` file into `chrome://extensions/`
+1. **Install the extension** following the steps above
+2. **Visit [Monkeytype.com](https://monkeytype.com)**
+3. **Complete a typing test** - any test will work!
+4. **Get rickrolled!** 😄 The video will play for 10 seconds before you can close it
 
-## How It Works
+### Controls
 
-1. **Content Script**: Runs on monkeytype.com pages
-2. **DOM Monitoring**: Uses MutationObserver to detect test completion
-3. **Smart Timing**: Waits for animations before showing popup
-4. **State Management**: Tracks test completion to prevent duplicate popups
+- **Extension Popup**: Click the extension icon to toggle rickroll mode on/off
+- **Keyboard Shortcut**: Press `Ctrl + Shift + Z` on Monkeytype to quickly toggle
+- **Close Video**: After the 10-second timer, click the × button to close
 
-## Files Structure
+## ⚙️ Configuration
 
+Click the extension icon in your Chrome toolbar to access the popup where you can:
+
+- **Toggle Rickroll Mode**: Turn the rickroll on or off
+- **View Status**: See if the extension is currently active
+- **Read Instructions**: Quick reference for how it works
+
+## 🛠️ Technical Details
+
+### Files Structure
 ```
+monkeytype-rickroll/
 ├── manifest.json          # Extension configuration
-├── content-script.js      # Main functionality (runs on Monkeytype)
+├── content-script.js      # Main logic for detecting test completion
 ├── popup.html            # Extension popup interface
 ├── popup.js              # Popup functionality
+├── vid.mp4               # The rickroll video file
+├── icons/
+│   └── icon154.png       # Extension icon
 └── README.md             # This file
 ```
 
-## Usage
+### How It Works
 
-1. **Install** the extension using the instructions above
-2. **Visit** [monkeytype.com](https://monkeytype.com)
-3. **Complete** any typing test
-4. **Enjoy** the congratulatory popup! 🎉
+1. **Content Script Injection**: The extension injects a content script into Monkeytype.com
+2. **DOM Monitoring**: Uses MutationObserver to watch for test completion
+3. **Results Detection**: Detects when the results panel becomes visible
+4. **Popup Creation**: Creates a full-screen overlay with the rickroll video
+5. **Timer System**: Implements a 10-second countdown before allowing closure
 
-## Customization
+### Permissions
 
-You can easily modify the popup by editing:
-- **Message**: Change text in `content-script.js` (line ~65)
-- **Styling**: Modify CSS in `content-script.js` (lines ~10-80)
-- **Timing**: Adjust delay in `content-script.js` (line ~140)
+- `activeTab`: Access to the current Monkeytype tab
+- `storage`: Save user preferences (rickroll enabled/disabled)
 
-## Troubleshooting
+## 🎯 Version History
 
-**Popup not showing?**
-- Make sure you're on monkeytype.com
-- Complete a full typing test (not just start one)
-- Check browser console for any errors
+### v2.0.0 (Current)
+- Full-screen rickroll experience
+- 10-second mandatory viewing timer
+- Toggle functionality via popup and keyboard shortcut
+- Improved test completion detection
+- Better error handling and fallback mechanisms
 
-**Extension not loading?**
-- Verify all files are in the same folder
-- Check that manifest.json is valid
-- Try reloading the extension in chrome://extensions/
+### v1.0.0
+- Basic rickroll functionality
+- Simple popup overlay
 
-## Future Enhancements
+## 🤝 Contributing
 
-- 🔊 Audio notifications
-- 📊 Statistics integration
-- 🎨 Custom themes
-- ⚙️ Settings panel
+Feel free to contribute to this project! Here are some ways you can help:
 
-## Version History
+1. **Report Bugs**: Found an issue? Open a GitHub issue
+2. **Suggest Features**: Have ideas for improvements? Let us know!
+3. **Submit PRs**: Code contributions are welcome
+4. **Test**: Try it out and provide feedback
 
-- **v1.0.0**: Initial release with basic popup functionality# Rickroll-prank
+### Development Setup
+
+1. Clone the repository
+2. Make your changes
+3. Test in Chrome developer mode
+4. Submit a pull request
+
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## ⚠️ Disclaimer
+
+This extension is for entertainment purposes only. It's designed to add a bit of fun to your typing practice sessions. The rickroll video will play at full volume, so make sure your sound settings are appropriate for your environment!
+
+## 🎵 Credits
+
+- Rick Astley for the legendary "Never Gonna Give You Up"
+- [Monkeytype.com](https://monkeytype.com) for being an awesome typing practice platform
+- The internet for keeping the rickroll meme alive
+
+---
+
+**Enjoy your typing practice... and the surprise that follows! 🎉**

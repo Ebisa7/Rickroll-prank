@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 320px;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #2c2e31;
+            color: #d1d0c5;
+            margin: 0;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: #e2b714;
+        }
+        
+        .header p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .status {
+            background: #323437;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .status.active {
+            background: #1a4d3a;
+            border: 1px solid #2d7a4a;
+        }
+        
+        .status-text {
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .toggle-section {
+            background: #323437;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .toggle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .toggle-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #555;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .toggle-switch.enabled {
+            background: #e2b714;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-switch.enabled .toggle-slider {
+            transform: translateX(26px);
+        }
+        
+        .toggle-description {
+            font-size: 12px;
+            opacity: 0.7;
+            line-height: 1.4;
+        }
+        
+        .instructions {
+            font-size: 12px;
+            opacity: 0.7;
+            line-height: 1.4;
+        }
+        
+        .instructions ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #404040;
+            font-size: 11px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎉 Monkeytype Rickroll</h1>
+        <p>Test completion notifications</p>
+    </div>
+    
+    <div class="status" id="status">
+        <p class="status-text" id="statusText">Extension loaded</p>
+    </div>
+    
+    <div class="toggle-section">
+        <div class="toggle-header">
+            <span class="toggle-title">Rickroll Mode</span>
+            <div class="toggle-switch" id="rickrollToggle">
+                <div class="toggle-slider"></div>
+            </div>
+        </div>
+        <p class="toggle-description">
+            When enabled, shows a rickroll video popup after completing typing tests. 
+            When disabled, shows a simple congratulations message.
+        </p>
+    </div>
+    
+    <div class="instructions">
+        <p><strong>How it works:</strong></p>
+        <ul>
+            <li>Visit monkeytype.com</li>
+            <li>Complete a typing test</li>
+            <li>Get surprised! 😄</li>
+        </ul>
+        
+        <p><strong>Features:</strong></p>
+        <ul>
+            <li>Automatic test completion detection</li>
+            <li>10-second countdown timer</li>
+            <li>Toggle rickroll on/off</li>
+            <li>Full-screen video experience</li>
+        </ul>
+    </div>
+    
+    <div class="footer">
+        <p>v2.0.0 • Ready to surprise your typing experience</p>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

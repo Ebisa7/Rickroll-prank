@@ -1,0 +1,40 @@
+{
+    "manifest_version": 3,
+    "name": "Monkeytype Rickroll",
+    "version": "2.0.0",
+    "description": "Rickrolls you when you finish a typing test on Monkeytype.com",
+    "permissions": [
+        "activeTab",
+        "storage"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "*://monkeytype.com/*"
+            ],
+            "js": [
+                "content-script.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "vid.mp4"
+            ],
+            "matches": [
+                "*://monkeytype.com/*"
+            ]
+        }
+    ],
+    "icons": {
+        "32": "icons/icon154.png",
+        "192": "icons/icon154.png",
+        "154": "icons/icon154.png"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Monkeytype Popup Extension"
+    }
+}
